@@ -59,8 +59,8 @@ namespace libgp_parser {
         }
 
         /// 1-based string number → MIDI pitch (TGTrack.getString).
-        [[nodiscard]] int string_pitch(const int number) const {
-            return tuning_pitches.at(static_cast<std::size_t>(number - 1));
+        [[nodiscard]] int string_pitch(const int string_number) const {
+            return tuning_pitches.at(static_cast<std::size_t>(string_number - 1));
         }
 
         [[nodiscard]] bool operator==(const Track &) const = default;

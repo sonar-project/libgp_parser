@@ -57,7 +57,8 @@ namespace libgp_parser {
 
         /// Tick length using QUARTER_TIME, dots, and tuplet (getTime()).
         [[nodiscard]] long time() const noexcept {
-            auto ticks = static_cast<long>(static_cast<float>(kQuarterTime) * (4.0F / value));
+            auto ticks = static_cast<long>(static_cast<float>(kQuarterTime) *
+                                           (4.0F / static_cast<float>(value)));
             if (dotted) {
                 ticks += ticks / 2;
             } else if (double_dotted) {
